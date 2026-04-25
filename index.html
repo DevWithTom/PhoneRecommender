@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>שאלון התאמת סמארטפון</title>
+
+  <style>
+    :root{
+      --bg0:#070a0f;
+      --bg1:#0b1220;
+      --card: rgba(17, 24, 39, .85);
+      --border: rgba(148, 163, 184, .18);
+      --txt:#e5e7eb;
+      --muted:#a6b0c3;
+      --accent:#60a5fa;
+      --accent2:#34d399;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      color:var(--txt);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height:1.55;
+      background:
+        radial-gradient(1200px 600px at 15% 10%, rgba(96,165,250,.22), transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, rgba(52,211,153,.14), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      min-height:100vh;
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 16px 44px;
+    }
+
+    .header{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1{
+      margin:0;
+      font-size: 22px;
+      letter-spacing: .2px;
+    }
+
+    .sub{
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      padding: 18px;
+      margin: 14px 0;
+    }
+
+    .cardTitle{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom: 8px;
+    }
+
+    .chip{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: rgba(11,18,32,.55);
+    }
+
+    label{
+      display:block;
+      margin: 12px 0 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    input, select{
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(11, 18, 32, .72);
+      color: var(--txt);
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+    input:focus, select:focus{
+      border-color: rgba(96,165,250,.7);
+      box-shadow: 0 0 0 4px rgba(96,165,250,.12);
+    }
+
+    /* Responsive grids */
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .gridSliders{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+    }
+
+    @media (max-width: 720px){
+      .grid2{grid-template-columns: 1fr}
+      .gridSliders{grid-template-columns: 1fr}
+      .header{align-items:flex-start; flex-direction:column}
+    }
+
+    /* Range controls */
+    .rangeBox{
+      padding: 12px;
+      border: 1px dashed rgba(148,163,184,.25);
+      border-radius: 14px;
+      background: rgba(11,18,32,.45);
+    }
+
+    .rangeTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    input[type="range"]{
+      padding: 0;
+      height: 34px;
+      background: transparent;
+      accent-color: var(--accent);
+    }
+
+    /* Slider line (fix overlap) */
+    .sliderline{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,.18);
+      background: rgba(11,18,32,.45);
+    }
+
+    .sliderline .k{
+      min-width: 64px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .sliderline input[type="range"]{
+      flex: 1 1 auto;
+      min-width: 120px;
+    }
+
+    .sliderline .v{
+      min-width: 28px;
+      text-align: left;
+      color: var(--txt);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Usage chips */
+    .checks{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+    }
+
+    .chk{
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,.18);
+      background: rgba(11,18,32,.45);
+      user-select:none;
+    }
+
+    .chk input{width:auto; padding:0; margin:0}
+    .chk span{font-size: 13px}
+
+
+    /* Segmented control (upgrade intent) */
+    .seg{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .segItem{
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,.18);
+      background: rgba(11,18,32,.45);
+      color: var(--txt);
+      cursor:pointer;
+      transition: transform .08s ease, border-color .15s ease, box-shadow .15s ease;
+      user-select:none;
+    }
+
+    .segItem:hover{ transform: translateY(-1px); border-color: rgba(96,165,250,.45); }
+    .segItem input{ width:auto; margin:0; display:none; }
+
+    /* Modern browsers */
+    .segItem:has(input:checked){
+      border-color: rgba(96,165,250,.65);
+      box-shadow: 0 0 0 4px rgba(96,165,250,.10);
+      background: rgba(96,165,250,.10);
+    }
+
+
+    /* Autocomplete */
+    .suggestWrap{position:relative}
+    .suggest{
+      position:absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      left: 0;
+      z-index: 20;
+      background: rgba(11,18,32,.96);
+      border: 1px solid rgba(148,163,184,.22);
+      border-radius: 14px;
+      max-height: 220px;
+      overflow:auto;
+      box-shadow: 0 18px 45px rgba(0,0,0,.45);
+    }
+    .suggest div{
+      padding: 10px 12px;
+      cursor:pointer;
+      border-bottom: 1px solid rgba(148,163,184,.10);
+    }
+    .suggest div:last-child{border-bottom:none}
+    .suggest div:hover{background: rgba(96,165,250,.10)}
+
+    /* Button */
+    button{
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: #06101f;
+      background: linear-gradient(135deg, rgba(96,165,250,1), rgba(52,211,153, .95));
+      box-shadow: 0 16px 35px rgba(96,165,250,.18);
+      transition: transform .06s ease, filter .15s ease;
+    }
+    button:hover{filter: brightness(1.05)}
+    button:active{transform: translateY(1px)}
+    button:disabled{
+      opacity: .55;
+      cursor: not-allowed;
+      filter: grayscale(20%);
+      box-shadow: none;
+    }
+
+    /* Results */
+    .results{
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .resultItem{
+      display:flex;
+      gap: 12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(148,163,184,.18);
+      background: rgba(11,18,32,.55);
+    }
+
+    .note{
+      border-color: rgba(96,165,250,.35);
+      background: rgba(96,165,250,.08);
+    }
+
+    .rankBadge{
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display:grid;
+      place-items:center;
+      font-weight: 900;
+      color: #08111f;
+      background: rgba(96,165,250,.95);
+    }
+
+    .pill{
+      flex: 0 0 auto;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,.18);
+      color: var(--muted);
+      background: rgba(11,18,32,.35);
+      margin-right: 8px;
+    }
+
+    .mono{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .pitch{
+      margin-top: 8px;
+      color: rgba(229,231,235,.88);
+      line-height: 1.75;
+    }
+
+    .smallHint{
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>שאלון התאמת סמארטפון</h1>
+        <div class="sub">ממלאים את השאלון → מקבלים Top‑3 מותאם אישית + הסבר קצר לכל מכשיר</div>
+      </div>
+      <div class="chip">Local • 127.0.0.1:8000</div>
+    </div>
+
+    <div class="card">
+      <div class="cardTitle">
+        <div class="chip">פרטי השאלון</div>
+        <div class="chip">בחר מכשיר נוכחי מהרשימה</div>
+      </div>
+
+      <form id="survey">
+        <label>1) טווח תקציב (מינימום / מקסימום)</label>
+        <div class="grid2">
+          <div class="rangeBox">
+            <div class="rangeTop">
+              <span>מינימום</span>
+              <span class="mono" id="minLbl">מינימום: 1500₪</span>
+            </div>
+            <input id="budgetMin" type="range" min="0" max="8000" step="50" value="1500" />
+          </div>
+
+          <div class="rangeBox">
+            <div class="rangeTop">
+              <span>מקסימום</span>
+              <span class="mono" id="maxLbl">מקסימום: 2500₪</span>
+            </div>
+            <input id="budgetMax" type="range" min="0" max="8000" step="50" value="2500" />
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label>2) העדפת מערכת הפעלה</label>
+            <select id="osPref" required>
+              <option>iOS</option>
+              <option>Android</option>
+              <option>No preference</option>
+            </select>
+          </div>
+
+          <div>
+            <label>3) העדפת גודל מסך</label>
+            <select id="screenSize" required>
+              <option>COMPACT</option>
+              <option selected>MEDIUM</option>
+              <option>LARGE</option>
+            </select>
+          </div>
+        </div>
+
+
+        <label>3.5) מה המטרה שלך?</label>
+        <div class="seg" id="upgradeSeg">
+          <label class="segItem">
+            <input type="radio" name="upgrade_intent" value="upgrade" checked>
+            <span>אני רוצה שדרוג מורגש</span>
+          </label>
+          <label class="segItem">
+            <input type="radio" name="upgrade_intent" value="match">
+            <span>אני צריך פלאפון חדש (לא חייב שדרוג)</span>
+          </label>
+        </div>
+        <div class="smallHint">שדרוג מורגש = נעדיף מכשירים שנותנים קפיצה אמיתית מעל המכשיר הנוכחי (למשל +~400₪ או שיפור ברור במפרט).</div>
+
+
+        <label>4) שימוש עיקרי (אפשר כמה)</label>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" name="usage" value="DAILY USE"><span>DAILY USE</span></label>
+          <label class="chk"><input type="checkbox" name="usage" value="GAMING"><span>GAMING</span></label>
+          <label class="chk"><input type="checkbox" name="usage" value="OFFICE"><span>OFFICE</span></label>
+          <label class="chk"><input type="checkbox" name="usage" value="WORK"><span>WORK</span></label>
+          <label class="chk"><input type="checkbox" name="usage" value="PHOTOGRAPHY"><span>PHOTOGRAPHY</span></label>
+          <label class="chk"><input type="checkbox" name="usage" value="HEAVY APPS"><span>HEAVY APPS</span></label>
+        </div>
+
+        <label>5) חשיבות (1–10)</label>
+        <div class="gridSliders">
+          <div class="sliderline">
+            <span class="k">מצלמה</span>
+            <input id="camImp" type="range" min="1" max="10" value="7" />
+            <span class="v" id="camImpLbl">7</span>
+          </div>
+
+          <div class="sliderline">
+            <span class="k">סוללה</span>
+            <input id="batImp" type="range" min="1" max="10" value="7" />
+            <span class="v" id="batImpLbl">7</span>
+          </div>
+
+          <div class="sliderline">
+            <span class="k">ביצועים</span>
+            <input id="perfImp" type="range" min="1" max="10" value="7" />
+            <span class="v" id="perfImpLbl">7</span>
+          </div>
+
+          <div class="sliderline">
+            <span class="k">אחסון</span>
+            <input id="storImp" type="range" min="1" max="10" value="7" />
+            <span class="v" id="storImpLbl">7</span>
+          </div>
+        </div>
+
+        <label>6) המכשיר הנוכחי שלך</label>
+        <div class="suggestWrap">
+          <input id="currentDevice" placeholder="התחל להקליד ואז לבחור מהרשימה..." autocomplete="off" required />
+          <div id="suggestBox" class="suggest" style="display:none"></div>
+        </div>
+        <div class="smallHint">טיפ: חייבים לבחור מתוך הרשימה כדי למנוע טעויות כתיב.</div>
+
+        <div style="margin-top:16px">
+          <button id="btn" type="submit" disabled>הצג Top‑3</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="cardTitle">
+        <div class="chip">תוצאות</div>
+        <div class="chip">Top‑3</div>
+      </div>
+      <div id="results" class="results"></div>
+    </div>
+
+  </div>
+
+<script>
+const API = "http://127.0.0.1:8000";
+
+const minR = document.getElementById("budgetMin");
+const maxR = document.getElementById("budgetMax");
+const minLbl = document.getElementById("minLbl");
+const maxLbl = document.getElementById("maxLbl");
+const btn = document.getElementById("btn");
+
+function syncBudget(){
+  let a = Number(minR.value), b = Number(maxR.value);
+  if (a > b){ [a,b] = [b,a]; minR.value=a; maxR.value=b; }
+  minLbl.textContent = `מינימום: ${a}₪`;
+  maxLbl.textContent = `מקסימום: ${b}₪`;
+}
+minR.addEventListener("input", syncBudget);
+maxR.addEventListener("input", syncBudget);
+syncBudget();
+
+function bindSlider(id, lblId){
+  const el = document.getElementById(id);
+  const lbl = document.getElementById(lblId);
+  const fn = () => lbl.textContent = el.value;
+  el.addEventListener("input", fn);
+  fn();
+}
+bindSlider("camImp","camImpLbl");
+bindSlider("batImp","batImpLbl");
+bindSlider("perfImp","perfImpLbl");
+bindSlider("storImp","storImpLbl");
+
+const currentDevice = document.getElementById("currentDevice");
+const suggestBox = document.getElementById("suggestBox");
+let chosenDevice = null;
+
+async function fetchSuggestions(q){
+  const res = await fetch(`${API}/phones?query=${encodeURIComponent(q)}&limit=10`);
+  return await res.json();
+}
+
+currentDevice.addEventListener("input", async (e) => {
+  const q = e.target.value.trim();
+  chosenDevice = null;
+  btn.disabled = true;
+
+  if (!q){
+    suggestBox.style.display="none";
+    suggestBox.innerHTML="";
+    return;
+  }
+
+  const data = await fetchSuggestions(q);
+  const items = data.results || [];
+  suggestBox.innerHTML = "";
+  items.forEach(item => {
+    const div = document.createElement("div");
+    div.textContent = item;
+    div.addEventListener("click", () => {
+      currentDevice.value = item;
+      chosenDevice = item;
+      suggestBox.style.display="none";
+      suggestBox.innerHTML="";
+      btn.disabled = false;
+    });
+    suggestBox.appendChild(div);
+  });
+
+  suggestBox.style.display = items.length ? "block" : "none";
+});
+
+document.addEventListener("click", (e) => {
+  if (!suggestBox.contains(e.target) && e.target !== currentDevice){
+    suggestBox.style.display="none";
+  }
+});
+
+function getUsage(){
+  return Array.from(document.querySelectorAll("input[name='usage']:checked")).map(x => x.value);
+}
+
+document.getElementById("survey").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const results = document.getElementById("results");
+  results.innerHTML = "";
+
+  if (!chosenDevice){
+    alert("חובה לבחור מכשיר מהרשימה (autocomplete).");
+    return;
+  }
+
+  const payload = {
+    budget_min: Number(minR.value),
+    budget_max: Number(maxR.value),
+    os_preference: document.getElementById("osPref").value,
+    screen_size: document.getElementById("screenSize").value,
+    main_usage: getUsage(),
+    camera_importance: Number(document.getElementById("camImp").value),
+    battery_importance: Number(document.getElementById("batImp").value),
+    performance_importance: Number(document.getElementById("perfImp").value),
+    storage_importance: Number(document.getElementById("storImp").value),
+    current_device: chosenDevice
+  };
+
+  const res = await fetch(`${API}/predict`, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(payload)
+  });
+
+  const data = await res.json();
+
+  if (Array.isArray(data.messages) && data.messages.length){
+    data.messages.forEach(msg => {
+      const div = document.createElement("div");
+      div.className = "resultItem note";
+      div.innerHTML = `<div><b>הערה:</b> ${msg}</div>`;
+      results.appendChild(div);
+    });
+  }
+
+  (data.top3 || []).forEach((item, idx) => {
+    const div = document.createElement("div");
+    div.className = "resultItem";
+    div.innerHTML = `
+      <div style="flex:1 1 auto; min-width:0;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div class="pill">המלצה</div>
+          <div><b>${item.device}</b></div>
+        </div>
+        <div class="mono">score: ${Number(item.score).toFixed(4)}</div>
+        ${item.pitch ? `<div class="pitch">${item.pitch}</div>` : ``}
+      </div>
+      <div class="rankBadge">#${idx+1}</div>
+    `;
+    results.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
